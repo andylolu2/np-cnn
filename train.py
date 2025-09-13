@@ -180,7 +180,7 @@ if __name__ == "__main__":
         params = sgd(params, dparams, lr=1e-3)
         ce_losses[i % buffer_size] = ce_loss
         accs[i % buffer_size] = acc
-        if i % 100 == 0:
+        if i % 1000 == 0:
             avg_loss = np.mean([item for item in ce_losses if item is not None]).item()
             avg_acc = np.mean([item for item in accs if item is not None]).item()
             print(f"Step {i}: {avg_loss=} {avg_acc=:%}")
